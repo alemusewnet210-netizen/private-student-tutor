@@ -1,0 +1,86 @@
+import type { LucideIcon } from 'lucide-react';
+
+export type Role = 'student' | 'tutor' | 'center' | 'admin';
+export type Page = 'home' | 'tutors' | 'centers' | 'about' | 'contact' | 'auth';
+export type NavItem = { id: string; label: string; icon: LucideIcon };
+
+export type User = { name: string; email: string; role: Role };
+export type Listing = {
+  id: string;
+  title?: string;
+  name: string;
+  role: 'tutor' | 'center';
+  subject: string;
+  location: string;
+  mode: 'Online' | 'In person' | 'Hybrid';
+  price: number;
+  rating: string;
+  image: string;
+  verified: boolean;
+  verificationStatus?: 'pending' | 'approved' | 'rejected';
+  seatsTotal?: number;
+  createdAt?: string;
+  isNew?: boolean;
+};
+export type ListingDraft = {
+  title: string;
+  subjects: string;
+  mode: 'online' | 'in-person' | 'hybrid';
+  city: string;
+  price: number;
+  seatsTotal: number;
+};
+export type Request = { id: string; name: string; detail: string; status: 'Pending' | 'Accepted' | 'Declined' };
+export type Program = { id: string; name: string; subject: string; fee: number; enrolled: number; capacity: number };
+export type Booking = { id: string; listingId?: string; provider: string; title: string; date: string; status: 'Pending' | 'Accepted' | 'Completed' | 'Cancelled'; escrowStatus: 'held' | 'released' | 'refunded' | 'disputed'; amount: number };
+export type Person = { id: string; name: string; email: string; role: Role; status: 'Active' | 'Pending' | 'Suspended' };
+export type ContactTopic = 'finding_learning' | 'provider_profile' | 'account_help' | 'other';
+export type ContactDraft = { name: string; email: string; topic: ContactTopic; message: string };
+export type ContactInquiry = ContactDraft & { id: string; status: 'open' | 'resolved'; createdAt: string };
+export type ConversationMessage = { id: string; senderName: string; body: string; createdAt: string; isMine: boolean };
+export type Conversation = { id: string; listingId: string; listingTitle: string; providerName: string; providerRole: 'tutor' | 'center'; studentName: string; messages: ConversationMessage[] };
+export type ReviewRecord = { id: string; bookingId: string; listingId: string; providerName: string; studentName: string; listingTitle: string; rating: number; text: string; createdAt: string };
+
+export type DashboardProps = {
+  user: User;
+  active: string;
+  setActive: (id: string) => void;
+  mobileOpen: boolean;
+  setMobileOpen: (open: boolean) => void;
+  logout: () => void;
+  notice: string;
+  setNotice: (value: string) => void;
+  query: string;
+  setQuery: (value: string) => void;
+  bookings: Booking[];
+  setBookings: (items: Booking[]) => void;
+  listings: Listing[];
+  myListings: Listing[];
+  requestBooking: (listing: Listing) => Promise<void>;
+  updateBooking: (id: string, status: Booking['status']) => Promise<void>;
+  updateEscrowStatus: (id: string, status: 'disputed' | 'released' | 'refunded') => Promise<void>;
+  createProviderListing: (listing: ListingDraft) => Promise<boolean>;
+  updateProviderListing: (id: string, listing: ListingDraft) => Promise<boolean>;
+  deleteProviderListing: (id: string) => Promise<void>;
+  updateListingStatus: (id: string, status: 'approved' | 'rejected') => Promise<void>;
+  updatePersonStatus: (person: Person, status: Person['status']) => Promise<void>;
+  updateProfile: (profile: Record<string, unknown>) => Promise<void>;
+  conversations: Conversation[];
+  sendMessage: (input: { listingId?: string; conversationId?: string; bookingId?: string; body: string }) => Promise<Conversation | null>;
+  refreshConversations: () => Promise<void>;
+  reviews: ReviewRecord[];
+  submitReview: (input: { bookingId: string; rating: number; text: string }) => Promise<ReviewRecord | null>;
+  inquiries: ContactInquiry[];
+  updateInquiryStatus: (id: string, status: ContactInquiry['status']) => Promise<void>;
+  requests: Request[];
+  setRequests: (items: Request[]) => void;
+  programs: Program[];
+  setPrograms: (items: Program[]) => void;
+  people: Person[];
+  setPeople: (items: Person[]) => void;
+  saved: string[];
+  setSaved: (ids: string[]) => void;
+  enrolled: string[];
+  setEnrolled: (ids: string[]) => void;
+};
+

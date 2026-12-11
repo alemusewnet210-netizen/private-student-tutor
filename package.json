@@ -1,0 +1,7 @@
+{
+  "name": "student-tutor-matching-system",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix client run dev -- --bypass-lock"
+  }
+}
